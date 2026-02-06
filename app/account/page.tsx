@@ -1,31 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 
-export default function AccountPage() {
-  const router = useRouter();
-  const [email, setEmail] = useState("");
+export default function SellPage() {
+  const [game, setGame] = useState("");
+  const [price, setPrice] = useState("");
+  const [description, setDescription] = useState("");
 
-  useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      const e = data.user?.email;
-      if (!e) router.push("/auth");
-      else setEmail(e);
-    });
-  }, [router]);
-
-  const logout = async () => {
-    await supabase.auth.signOut();
-    router.push("/auth");
+  const handleSubmit = () => {
+    alert("Объявление отправлено");
   };
 
   return (
     <div style={{ padding: 40 }}>
-      <h1>Кабинет ✅</h1>
-      <p>Ты вошёл как: <b>{email}</b></p>
-      <button onClick={logout}>Выйти</button>
+      <h1>Продать аккаунт</h1>
+
+      <input
+        placeholder="Название игры"
+        value={game}
+        onChange={(e) => setGame(e.target.value)}
+        style={{ width: "100%", marginBottom: 10 }}
+      />
+
+      <input
+        placeholder="Цена €"
+        value={price}
+        onChange={(e) => setPrice(e.target.value)}
+        style={{ width: "100%", marginBottom: 10 }}
+      />
+
+      <textarea
+        placeholder="Описание аккаунта"
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+        style={{ width: "100%", marginBottom: 10 }}
+      />
+
+      <button onClick={handleSubmit}>Опубликовать</button>
     </div>
   );
 }
